@@ -244,6 +244,11 @@ def llm_classify(text: str) -> Intent | None:
     command = str(parsed.get("command", "")).strip()
     description = str(parsed.get("description", "")).strip()
 
+    # Si el LLM sólo quiere responder (reply) sin comando, mostramos su
+    # explicación en español en lugar de un mensaje vacío.
+    if handler == "reply" and not command:
+        command = description or "No entendí ese comando."
+
     intent = Intent(name=f"llm_{action}", handler=handler, arg=command, source="llm", text=text)
     intent.extra["description"] = description
     return intent

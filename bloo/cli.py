@@ -32,7 +32,8 @@ Comandos:
   ask "<frase>"      Interpreta y ejecuta una frase escrita.
   ask "<frase>" --dry   Sólo muestra la intención (no ejecuta).
   demo [texto]       Reproduce el avatar en sus estados (para demos).
-  hide               Oculta el avatar (deja el proceso listo).
+  hide               Oculta el avatar y evita que reaparezca.
+  show               Vuelve a mostrar el avatar.
   quit               Apaga del todo el proceso del avatar (qs).
   status             Estado del asistente.
   version            Versión de BLOO.
@@ -106,20 +107,36 @@ def _cmd_ask(args: list[str]) -> int:
 def _cmd_demo(args: list[str]) -> int:
     caption = " ".join(args) or "Hola, soy BLOO"
     overlay.ensure_running()
-    for state, text in (
-        ("listening", "Te escucho…"),
-        ("thinking", "Procesando…"),
-        ("speaking", caption),
-    ):
-        overlay.show(state, text)
-        time.sleep(2.0)
-    overlay.hide()
+    was_enabled = overlay.is_enabled()
+    overlay.enable()
+    try:
+        for state, text in (
+            ("listening", "Te escucho…"),
+            ("thinking", "Procesando…"),
+            ("speaking", caption),
+        ):
+            overlay.show(state, text)
+            time.sleep(2.0)
+        overlay.hide()
+    finally:
+        # Si el avatar estaba oculto, lo dejamos como estaba.
+        if not was_enabled:
+            overlay.disable()
     return 0
 
 
 def _cmd_hide() -> int:
-    overlay.hide()
-    print("Avatar oculto.")
+    overlay.disable()
+    print("Avatar oculto. No volverá a aparecer hasta que uses «bloo show»")
+    print("o digas «BLOO, aparece».")
+    return 0
+
+
+def _cmd_show() -> int:
+    overlay.ensure_running()
+    overlay.enable()
+    overlay.show("speaking", "¡Aquí estoy!")
+    print("Avatar activado.")
     return 0
 
 
@@ -138,6 +155,7 @@ def _cmd_status() -> int:
     print(f"  modelo STT     : {'✓ ' if model_ok else '✗ '}{config.MODEL_PATH}")
     print(f"  grabando       : {'sí' if audio.is_recording() else 'no'}")
     print(f"  overlay        : {'activo' if overlay.is_running() else 'inactivo'}")
+    print(f"  avatar         : {'visible' if overlay.is_enabled() else 'oculto (usa «bloo show»)'}")
     print(f"  Spotify socket : {'disponible' if config.SPOTIFY_SOCKET.exists() else 'no disponible'}")
     print(f"  Ollama         : {config.OLLAMA_MODEL} @ {config.OLLAMA_URL}")
     print(f"  log            : {config.LOG_FILE}")
@@ -159,6 +177,7 @@ def main(argv: list[str]) -> int:
         "ask": _cmd_ask,
         "demo": _cmd_demo,
         "hide": lambda a: _cmd_hide(),
+        "show": lambda a: _cmd_show(),
         "quit": lambda a: _cmd_quit(),
         "status": lambda a: _cmd_status(),
         "version": lambda a: (print(__import__("bloo").__version__), 0)[1],

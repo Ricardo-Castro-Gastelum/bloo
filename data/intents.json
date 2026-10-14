@@ -3,6 +3,51 @@
   "note": "Intenciones de BLOO. Los patrones están normalizados (minúsculas, sin acentos ni signos) y se evalúan en orden: la primera coincidencia gana, así que lo específico va antes que lo genérico. El grupo de captura opcional (.*) o (\\d+) se pasa como argumento.",
   "intents": [
     {
+      "name": "overlay_hide",
+      "handler": "overlay_hide",
+      "description": "Oculta el avatar de BLOO",
+      "patterns": [
+        "ocultate",
+        "ocultate por favor",
+        "escondete",
+        "desaparece",
+        "quitate",
+        "quitate de aqui",
+        "sal de aqui",
+        "vete",
+        "oculta (el |la )?(avatar|burbuja|asistente)",
+        "ocultar (el |la )?(avatar|burbuja|asistente)",
+        "esconde (el |la )?(avatar|burbuja|asistente)",
+        "esconder (el |la )?(avatar|burbuja|asistente)",
+        "apaga (el |la )?(avatar|burbuja|asistente)",
+        "apagar (el |la )?(avatar|burbuja|asistente)",
+        "modo (invisible|discreto|oculto)",
+        "adios",
+        "chau",
+        "hasta luego",
+        "hasta la vista"
+      ]
+    },
+    {
+      "name": "overlay_show",
+      "handler": "overlay_show",
+      "description": "Muestra el avatar de BLOO",
+      "patterns": [
+        "aparece",
+        "aparece de nuevo",
+        "muestrate",
+        "muestra (el |la )?(avatar|burbuja|asistente)",
+        "muestrame",
+        "abre (el |la )?(avatar|burbuja)",
+        "vuelve a aparecer",
+        "vuelve",
+        "regresa",
+        "despierta",
+        "activa (el |la )?(avatar|asistente|burbuja)",
+        "enciende (el |la )?(avatar|asistente|burbuja)"
+      ]
+    },
+    {
       "name": "close_all",
       "handler": "close_all",
       "description": "Cierra todas las ventanas abiertas",

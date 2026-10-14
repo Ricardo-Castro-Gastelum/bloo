@@ -82,9 +82,26 @@ curl -L -o ~/.local/share/bloo/models/ggml-base.bin \
 | Probar sin micrófono | `bloo ask "abre el navegador"` |
 | Ver sólo la intención | `bloo ask "cierra todo" --dry` |
 | Demostración visual | `bloo demo` |
-| **Ocultar el avatar** | `bloo hide` (o esperá 3 s, se oculta solo) |
+| **Ocultar el avatar** | `bloo hide` — queda oculto hasta que lo muestres |
+| **Mostrar el avatar** | `bloo show` |
 | **Apagar el avatar** | `bloo quit` |
 | Estado | `bloo status` |
+
+### Controlar el avatar por voz
+
+El avatar se puede esconder y volver a mostrar hablando, sin tocar la terminal:
+
+| Decís… | BLOO hace |
+| --- | --- |
+| «BLOO ocúltate» / «escóndete» / «desaparece» | oculta el avatar (queda oculto) |
+| «oculta el avatar» / «apaga el avatar» | igual que arriba |
+| «modo discreto» / «modo invisible» | igual que arriba |
+| «BLOO aparece» / «muéstrate» / «vuelve» | vuelve a mostrar el avatar |
+| «abre el avatar» / «activa el asistente» | igual que arriba |
+
+Mientras el avatar esté oculto, BLOO **sigue escuchando y ejecutando** tus
+comandos; simplemente no muestra la burbuja. Con `bloo show` o diciendo
+«BLOO, aparece» vuelve a aparecer.
 
 ### Comandos que entiende (ejemplos)
 
@@ -115,7 +132,7 @@ Para una frase que no matchea ninguna regla, BLOO consulta el LLM local
 ## 🧠 Cómo funciona (arquitectura)
 
 ```
-bin/bloo                 ejecutable (press / release / ask / demo / status)
+bin/bloo                 ejecutable (press / release / ask / demo / hide / show / status)
 bloo/
   config.py              rutas, binarios y constantes (todo configurable)
   util.py                logging, ejecución de procesos, notificaciones

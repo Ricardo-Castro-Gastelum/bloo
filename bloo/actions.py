@@ -16,7 +16,7 @@ import time
 import urllib.parse
 from dataclasses import dataclass
 
-from . import config, spotify, util
+from . import config, overlay, spotify, util
 from .nlu import Intent, es_number
 
 
@@ -378,6 +378,20 @@ def h_run(command: str) -> Result:
     return Result(True, "Ejecutado")
 
 
+# --- Avatar (overlay) ------------------------------------------------------
+
+def h_overlay_hide(_arg: str = "") -> Result:
+    overlay.disable()
+    return Result(True, "Listo, me oculté")
+
+
+def h_overlay_show(_arg: str = "") -> Result:
+    overlay.ensure_running()
+    overlay.enable()
+    overlay.show("speaking", "¡Aquí estoy!")
+    return Result(True, "¡Aquí estoy!")
+
+
 # --- Despacho --------------------------------------------------------------
 
 def dispatch(intent: Intent) -> Result:
@@ -437,9 +451,13 @@ def dispatch(intent: Intent) -> Result:
         return h_spotify_transport(arg.strip().lower())
     if handler == "media":
         return h_media(arg)
+    if handler == "overlay_hide":
+        return h_overlay_hide(arg)
+    if handler == "overlay_show":
+        return h_overlay_show(arg)
     if handler == "run":
         return h_run(arg)
     if handler == "reply":
-        return Result(True, arg or "Listo")
+        return Result(True, arg or "No entendí ese comando.")
 
     return Result(False, f"No sé ejecutar «{intent.name}»")

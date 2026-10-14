@@ -20,6 +20,23 @@ from . import config, util
 _DEFAULT = {"visible": False, "state": "idle", "caption": ""}
 
 
+def is_enabled() -> bool:
+    """True si el avatar puede mostrarse (no está en modo oculto)."""
+    return not config.OVERLAY_DISABLED.exists()
+
+
+def set_enabled(enabled: bool) -> None:
+    """Activa o desactiva el avatar de forma persistente."""
+    util.ensure_dirs()
+    try:
+        if enabled:
+            config.OVERLAY_DISABLED.unlink(missing_ok=True)
+        else:
+            config.OVERLAY_DISABLED.touch()
+    except OSError as exc:
+        util.log(f"No pude cambiar el estado del avatar: {exc}", "WARN")
+
+
 def _write(payload: dict) -> None:
     util.ensure_dirs()
     try:
@@ -58,13 +75,29 @@ def ensure_running(wait: float = 3.0) -> bool:
 
 
 def show(state: str, caption: str = "") -> None:
-    """Muestra el avatar en un estado con un texto opcional."""
+    """Muestra el avatar en un estado con un texto opcional.
+
+    Si el avatar está en modo oculto (`bloo hide`), no hace nada.
+    """
+    if not is_enabled():
+        return
     _write({"visible": True, "state": state, "caption": caption})
 
 
 def hide() -> None:
     """Oculta el avatar (el proceso sigue vivo, listo para el próximo comando)."""
     _write(_DEFAULT)
+
+
+def disable() -> None:
+    """Oculta el avatar y evita que vuelva a aparecer hasta reactivarlo."""
+    set_enabled(False)
+    hide()
+
+
+def enable() -> None:
+    """Reactiva el avatar para que vuelva a mostrarse con los comandos."""
+    set_enabled(True)
 
 
 def _overlay_pids() -> list[int]:

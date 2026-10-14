@@ -38,6 +38,10 @@ LOCK_FILE = CACHE_DIR / "handle.lock"   # evita procesar dos comandos a la vez
 LOG_FILE = STATE_DIR / "bloo.log"
 # El overlay Quickshell vigila este archivo para saber qué mostrar.
 OVERLAY_FILE = CACHE_DIR / "overlay.json"
+# Si este archivo existe, el avatar queda desactivado (no se muestra aunque
+# ejecutes comandos) hasta que se vuelva a activar. Se controla con
+# `bloo hide` / `bloo show` o diciendo "ocúltate" / "aparece".
+OVERLAY_DISABLED = CACHE_DIR / "overlay_disabled"
 
 # --- Modelo de reconocimiento de voz -------------------------------------
 # Por defecto usamos el modelo "base" multilingual de whisper.cpp.

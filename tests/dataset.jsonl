@@ -88,3 +88,13 @@
 {"text": "que hora es", "intent": "unknown"}
 {"text": "como estas", "intent": "unknown"}
 {"text": "cual es el sentido de la vida", "intent": "unknown"}
+{"text": "ocúltate", "intent": "overlay_hide"}
+{"text": "BLOO escóndete", "intent": "overlay_hide"}
+{"text": "desaparece", "intent": "overlay_hide"}
+{"text": "oculta el avatar", "intent": "overlay_hide"}
+{"text": "modo discreto", "intent": "overlay_hide"}
+{"text": "adiós", "intent": "overlay_hide"}
+{"text": "aparece", "intent": "overlay_show"}
+{"text": "BLOO muéstrate", "intent": "overlay_show"}
+{"text": "vuelve", "intent": "overlay_show"}
+{"text": "activa el asistente", "intent": "overlay_show"}
