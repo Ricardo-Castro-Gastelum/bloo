@@ -32,6 +32,8 @@ Comandos:
   ask "<frase>"      Interpreta y ejecuta una frase escrita.
   ask "<frase>" --dry   Sólo muestra la intención (no ejecuta).
   demo [texto]       Reproduce el avatar en sus estados (para demos).
+  hide               Oculta el avatar (deja el proceso listo).
+  quit               Apaga del todo el proceso del avatar (qs).
   status             Estado del asistente.
   version            Versión de BLOO.
   help               Esta ayuda.
@@ -115,6 +117,20 @@ def _cmd_demo(args: list[str]) -> int:
     return 0
 
 
+def _cmd_hide() -> int:
+    overlay.hide()
+    print("Avatar oculto.")
+    return 0
+
+
+def _cmd_quit() -> int:
+    if overlay.stop():
+        print("Overlay detenido.")
+    else:
+        print("El overlay no estaba corriendo.")
+    return 0
+
+
 def _cmd_status() -> int:
     model_ok = config.MODEL_PATH.exists()
     print("BLOO · asistente de voz")
@@ -142,6 +158,8 @@ def main(argv: list[str]) -> int:
         "_auto_release": lambda a: _cmd_auto_release(a[0], a[1]) if len(a) >= 2 else 2,
         "ask": _cmd_ask,
         "demo": _cmd_demo,
+        "hide": lambda a: _cmd_hide(),
+        "quit": lambda a: _cmd_quit(),
         "status": lambda a: _cmd_status(),
         "version": lambda a: (print(__import__("bloo").__version__), 0)[1],
         "help": lambda a: (print(HELP), 0)[1],

@@ -11,6 +11,8 @@ Estados: idle | listening | thinking | speaking | error
 from __future__ import annotations
 
 import json
+import os
+import signal
 import time
 
 from . import config, util
@@ -61,7 +63,40 @@ def show(state: str, caption: str = "") -> None:
 
 
 def hide() -> None:
+    """Oculta el avatar (el proceso sigue vivo, listo para el próximo comando)."""
     _write(_DEFAULT)
+
+
+def _overlay_pids() -> list[int]:
+    """PIDs de los procesos `qs` que corren NUESTRO overlay."""
+    marker = f"-p {config.QS_CONFIG_PATH}"
+    pids: list[int] = []
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        try:
+            with open(f"/proc/{entry}/cmdline", "rb") as fh:
+                cmdline = fh.read().replace(b"\x00", b" ").decode("utf-8", "replace")
+        except OSError:
+            continue
+        if ("qs " in cmdline or cmdline.startswith("qs")) and marker in cmdline:
+            pids.append(int(entry))
+    return pids
+
+
+def stop() -> bool:
+    """Apaga por completo el proceso del overlay (qs).
+
+    Devuelve True si se detuvo alguno.
+    """
+    killed = False
+    for pid in _overlay_pids():
+        try:
+            os.kill(pid, signal.SIGTERM)
+            killed = True
+        except OSError:
+            pass
+    return killed
 
 
 def ping() -> bool:

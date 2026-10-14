@@ -82,6 +82,8 @@ curl -L -o ~/.local/share/bloo/models/ggml-base.bin \
 | Probar sin micrófono | `bloo ask "abre el navegador"` |
 | Ver sólo la intención | `bloo ask "cierra todo" --dry` |
 | Demostración visual | `bloo demo` |
+| **Ocultar el avatar** | `bloo hide` (o esperá 3 s, se oculta solo) |
+| **Apagar el avatar** | `bloo quit` |
 | Estado | `bloo status` |
 
 ### Comandos que entiende (ejemplos)
