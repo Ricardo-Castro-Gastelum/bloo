@@ -55,7 +55,7 @@ Requisitos (ya presentes en Omarchy): `whisper.cpp`, `pipewire` (`pw-record`),
 ```bash
 cd ~/Projects/bloo
 ./install.sh
-hyprctl reload      # o SUPER + SHIFT + R
+hyprctl reload     
 ```
 
 El instalador:
