@@ -1,0 +1,90 @@
+{"text": "cierra todo", "intent": "close_all"}
+{"text": "cierra todo por favor", "intent": "close_all"}
+{"text": "cierra todas las ventanas", "intent": "close_all"}
+{"text": "cierra todas las aplicaciones", "intent": "close_all"}
+{"text": "BLOO cierra todo", "intent": "close_all"}
+{"text": "cierra la ventana", "intent": "close_window"}
+{"text": "cierra la pestaña", "intent": "close_window"}
+{"text": "cierra esto", "intent": "close_window"}
+{"text": "cerrar la ventana", "intent": "close_window"}
+{"text": "cierra esta ventana", "intent": "close_window"}
+{"text": "ve al escritorio 3", "intent": "focus_workspace"}
+{"text": "cambia al escritorio dos", "intent": "focus_workspace"}
+{"text": "escritorio 5", "intent": "focus_workspace"}
+{"text": "vete al escritorio 4", "intent": "focus_workspace"}
+{"text": "mueve la ventana al escritorio 3", "intent": "move_window_workspace"}
+{"text": "manda esto al escritorio 2", "intent": "move_window_workspace"}
+{"text": "reproduce musica", "intent": "spotify_play"}
+{"text": "reproduce música en spotify", "intent": "spotify_play"}
+{"text": "pon musica", "intent": "spotify_play"}
+{"text": "ponme musica", "intent": "spotify_play"}
+{"text": "pon spotify", "intent": "spotify_play"}
+{"text": "quiero escuchar musica", "intent": "spotify_play"}
+{"text": "abre spotify", "intent": "spotify_play"}
+{"text": "dale play a la musica", "intent": "spotify_play"}
+{"text": "pon la cancion despacito", "intent": "spotify_search"}
+{"text": "reproduce bad bunny en spotify", "intent": "spotify_search"}
+{"text": "busca luis miguel en spotify", "intent": "spotify_search"}
+{"text": "reproduce la cancion bohemian rhapsody", "intent": "spotify_search"}
+{"text": "pausa la musica", "intent": "spotify_pause"}
+{"text": "para la musica", "intent": "spotify_pause"}
+{"text": "pausa spotify", "intent": "spotify_pause"}
+{"text": "BLOO pausa la música", "intent": "spotify_pause"}
+{"text": "siguiente cancion", "intent": "spotify_next"}
+{"text": "pasa de cancion", "intent": "spotify_next"}
+{"text": "siguiente en spotify", "intent": "spotify_next"}
+{"text": "cancion anterior", "intent": "spotify_previous"}
+{"text": "vuelve a la cancion anterior", "intent": "spotify_previous"}
+{"text": "anterior en spotify", "intent": "spotify_previous"}
+{"text": "deten la musica", "intent": "spotify_stop"}
+{"text": "para spotify", "intent": "spotify_stop"}
+{"text": "sube el volumen", "intent": "volume_up"}
+{"text": "mas volumen", "intent": "volume_up"}
+{"text": "aumenta el volumen", "intent": "volume_up"}
+{"text": "baja el volumen", "intent": "volume_down"}
+{"text": "menos volumen", "intent": "volume_down"}
+{"text": "silencia el audio", "intent": "volume_mute"}
+{"text": "pon mute", "intent": "volume_mute"}
+{"text": "sube el brillo", "intent": "brightness_up"}
+{"text": "mas brillo", "intent": "brightness_up"}
+{"text": "baja el brillo", "intent": "brightness_down"}
+{"text": "menos brillo", "intent": "brightness_down"}
+{"text": "bloquea la pantalla", "intent": "lock"}
+{"text": "bloquea el equipo", "intent": "lock"}
+{"text": "bloquear la pantalla", "intent": "lock"}
+{"text": "toma una captura", "intent": "screenshot"}
+{"text": "captura de pantalla", "intent": "screenshot"}
+{"text": "haz una captura de pantalla", "intent": "screenshot"}
+{"text": "screenshot", "intent": "screenshot"}
+{"text": "abre la terminal", "intent": "open_terminal"}
+{"text": "abre una consola", "intent": "open_terminal"}
+{"text": "lanza la terminal", "intent": "open_terminal"}
+{"text": "abre los archivos", "intent": "open_files"}
+{"text": "abre el explorador", "intent": "open_files"}
+{"text": "abre nautilus", "intent": "open_files"}
+{"text": "abre el navegador", "intent": "open_browser"}
+{"text": "abrir el navegador", "intent": "open_browser"}
+{"text": "abre chromium", "intent": "open_browser"}
+{"text": "abre google chrome", "intent": "open_browser"}
+{"text": "busca gatos en google", "intent": "search_google"}
+{"text": "busca en google recetas", "intent": "search_google"}
+{"text": "googlea noticias", "intent": "search_google"}
+{"text": "busca musica en youtube", "intent": "search_youtube"}
+{"text": "pon lofi en youtube", "intent": "search_youtube"}
+{"text": "busca en youtube tutoriales", "intent": "search_youtube"}
+{"text": "abre youtube", "intent": "open_site"}
+{"text": "abre github", "intent": "open_site"}
+{"text": "abre el correo", "intent": "open_site"}
+{"text": "abre gmail", "intent": "open_site"}
+{"text": "abre el code", "intent": "open_app"}
+{"text": "abre libreoffice", "intent": "open_app"}
+{"text": "lanza mpv", "intent": "open_app"}
+{"text": "ejecuta la calculadora", "intent": "open_app"}
+{"text": "abre el editor de codigo", "intent": "open_app"}
+{"text": "BLOO abre el navegador", "intent": "open_browser"}
+{"text": "blu, pausa la musica", "intent": "spotify_pause"}
+{"text": "hey bloo sube el volumen", "intent": "volume_up"}
+{"text": "cuentame un chiste", "intent": "unknown"}
+{"text": "que hora es", "intent": "unknown"}
+{"text": "como estas", "intent": "unknown"}
+{"text": "cual es el sentido de la vida", "intent": "unknown"}

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Datos locales de BLOO
+models/
+*.wav
+*.log
+
+# Sistema
+.DS_Store

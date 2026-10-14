@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "note": "Intenciones de BLOO. Los patrones están normalizados (minúsculas, sin acentos ni signos) y se evalúan en orden: la primera coincidencia gana, así que lo específico va antes que lo genérico. El grupo de captura opcional (.*) o (\\d+) se pasa como argumento.",
+  "intents": [
+    {
+      "name": "close_all",
+      "handler": "close_all",
+      "description": "Cierra todas las ventanas abiertas",
+      "patterns": [
+        "cierra todo",
+        "cierra todo por favor",
+        "cierra todo lo que este abierto",
+        "cierra todo lo abierto",
+        "cierra todas las ventanas",
+        "cierra todas las aplicaciones",
+        "cierra todas las apps",
+        "cierra todo el escritorio",
+        "cerrar todo",
+        "cierra todos los programas",
+        "cierra todas mis ventanas"
+      ]
+    },
+    {
+      "name": "close_window",
+      "handler": "close_window",
+      "description": "Cierra la ventana activa",
+      "patterns": [
+        "cierra (la |esta |esa |la actual )?(ventana|pestana|aplicacion|app)",
+        "cierra esto",
+        "cierra eso",
+        "cierra la actual",
+        "cerrar (la |esta )?(ventana|pestana)",
+        "cierra lo que esta abierto",
+        "cierra esta ventana"
+      ]
+    },
+    {
+      "name": "move_window_workspace",
+      "handler": "move_workspace",
+      "description": "Mueve la ventana activa a un escritorio",
+      "patterns": [
+        "(mueve|manda|envia|pasa) (la ventana|esto|esta ventana) al (escritorio|workspace) (\\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)"
+      ]
+    },
+    {
+      "name": "focus_workspace",
+      "handler": "workspace",
+      "description": "Cambia a un escritorio",
+      "patterns": [
+        "(ve|vete|salta|cambia|muevete|ir) al (escritorio|workspace) (\\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)",
+        "(escritorio|workspace) (\\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)",
+        "cambia de escritorio a (\\d+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)"
+      ]
+    },
+    {
+      "name": "spotify_search",
+      "handler": "spotify_search",
+      "description": "Busca y reproduce algo concreto en Spotify",
+      "patterns": [
+        "reproduce (?!(?:musica|algo|una cancion)\\b)(.*) en spotify",
+        "pon (?!(?:musica|algo|una cancion)\\b)(.*) en spotify",
+        "reproduce la cancion (.*)",
+        "pon la cancion (.*)",
+        "busca (.*) en spotify",
+        "quiero escuchar (.*) en spotify"
+      ]
+    },
+    {
+      "name": "spotify_play",
+      "handler": "spotify_play",
+      "description": "Reproduce música en Spotify",
+      "patterns": [
+        "reproduce musica",
+        "reproduce musica en spotify",
+        "reproduce (algo|una cancion|musica) en spotify",
+        "pon musica",
+        "pon musica en spotify",
+        "ponme musica",
+        "pon spotify",
+        "abre spotify",
+        "abre spotify y (pon|reproduce) musica",
+        "quiero escuchar musica",
+        "dale play a la musica",
+        "reanuda (la musica|spotify)",
+        "pon la musica",
+        "reproduce en spotify"
+      ]
+    },
+    {
+      "name": "spotify_pause",
+      "handler": "spotify_pause",
+      "description": "Pausa la música",
+      "patterns": [
+        "pausa (la )?(musica|spotify|la cancion|lo que suena)",
+        "pausa spotify",
+        "para la musica",
+        "pausar (la )?(musica|spotify)"
+      ]
+    },
+    {
+      "name": "spotify_next",
+      "handler": "spotify_next",
+      "description": "Pasa a la siguiente canción",
+      "patterns": [
+        "siguiente (cancion|pista|tema)",
+        "siguiente cancion en spotify",
+        "pasa (a la |de )?(cancion|pista|tema)",
+        "siguiente en spotify",
+        "cambia (la |de )?cancion"
+      ]
+    },
+    {
+      "name": "spotify_previous",
+      "handler": "spotify_previous",
+      "description": "Vuelve a la canción anterior",
+      "patterns": [
+        "(cancion|pista|tema) anterior",
+        "vuelve a la (cancion|pista|tema) anterior",
+        "anterior en spotify",
+        "regresa la cancion"
+      ]
+    },
+    {
+      "name": "spotify_stop",
+      "handler": "spotify_stop",
+      "description": "Detiene la reproducción",
+      "patterns": [
+        "deten la musica",
+        "detener la musica",
+        "para spotify",
+        "deten spotify",
+        "quita la musica",
+        "apaga la musica"
+      ]
+    },
+    {
+      "name": "volume_up",
+      "handler": "volume_up",
+      "description": "Sube el volumen",
+      "patterns": [
+        "sube (el )?volumen",
+        "sube el volumen",
+        "mas volumen",
+        "aumenta (el )?volumen",
+        "sube (el )?(audio|sonido)"
+      ]
+    },
+    {
+      "name": "volume_down",
+      "handler": "volume_down",
+      "description": "Baja el volumen",
+      "patterns": [
+        "baja (el )?volumen",
+        "menos volumen",
+        "baja (el )?(audio|sonido)",
+        "disminuye (el )?volumen"
+      ]
+    },
+    {
+      "name": "volume_mute",
+      "handler": "volume_mute",
+      "description": "Silencia el audio",
+      "patterns": [
+        "silencia( el)?( volumen| audio| sonido)?",
+        "mutea( el)?( volumen| audio| sonido)?",
+        "quita el sonido",
+        "pon mute"
+      ]
+    },
+    {
+      "name": "brightness_up",
+      "handler": "brightness_up",
+      "description": "Sube el brillo de la pantalla",
+      "patterns": [
+        "sube (el )?(brillo|luz)",
+        "mas brillo",
+        "aumenta (el )?brillo"
+      ]
+    },
+    {
+      "name": "brightness_down",
+      "handler": "brightness_down",
+      "description": "Baja el brillo de la pantalla",
+      "patterns": [
+        "baja (el )?(brillo|luz)",
+        "menos brillo",
+        "disminuye (el )?brillo"
+      ]
+    },
+    {
+      "name": "lock",
+      "handler": "lock",
+      "description": "Bloquea la sesión",
+      "patterns": [
+        "bloquea( la pantalla| el equipo| el pc| la sesion)?",
+        "bloquear (la pantalla|el equipo|el pc)",
+        "pon el bloqueo"
+      ]
+    },
+    {
+      "name": "screenshot",
+      "handler": "screenshot",
+      "description": "Toma una captura de pantalla",
+      "patterns": [
+        "toma (una )?captura( de pantalla)?",
+        "haz (una )?captura( de pantalla)?",
+        "captura de pantalla",
+        "toma una captura de pantalla",
+        "screenshot"
+      ]
+    },
+    {
+      "name": "open_terminal",
+      "handler": "terminal",
+      "description": "Abre una terminal",
+      "patterns": [
+        "abre (una |la )?(terminal|consola)",
+        "abrir (una )?(terminal|consola)",
+        "lanza (una |la )?(terminal|consola)"
+      ]
+    },
+    {
+      "name": "open_files",
+      "handler": "files",
+      "description": "Abre el gestor de archivos",
+      "patterns": [
+        "abre (el |los )?(archivos|explorador|gestor de archivos)",
+        "abre (el )?(nautilus|explorador de archivos)"
+      ]
+    },
+    {
+      "name": "open_browser",
+      "handler": "browser",
+      "description": "Abre el navegador",
+      "patterns": [
+        "abre (el )?navegador",
+        "abrir (el )?navegador",
+        "lanza (el )?navegador",
+        "abre (el )?(chrome|chromium|google chrome)",
+        "abre (el )?navegador web"
+      ]
+    },
+    {
+      "name": "search_google",
+      "handler": "search_google",
+      "description": "Busca algo en Google",
+      "patterns": [
+        "busca (.*) en google",
+        "busca en google (.*)",
+        "googlea (.*)",
+        "haz una busqueda de (.*) en google"
+      ]
+    },
+    {
+      "name": "search_youtube",
+      "handler": "search_youtube",
+      "description": "Busca algo en YouTube",
+      "patterns": [
+        "busca (.*) en youtube",
+        "busca en youtube (.*)",
+        "pon (.*) en youtube",
+        "reproduce (.*) en youtube"
+      ]
+    },
+    {
+      "name": "open_site",
+      "handler": "url",
+      "description": "Abre un sitio conocido",
+      "patterns": [
+        "abre (el )?(youtube|google|github|gmail|whatsapp|chatgpt|wikipedia|twitter|instagram|facebook|twitch|netflix|reddit|maps|correo)",
+        "abrir (el )?(youtube|google|github|gmail|whatsapp|chatgpt|wikipedia|twitter|instagram|facebook|twitch|netflix)"
+      ]
+    },
+    {
+      "name": "open_app",
+      "handler": "app",
+      "description": "Abre una aplicación por nombre (genérico)",
+      "patterns": [
+        "abre (la |el )?(.*)",
+        "abrir (la |el )?(.*)",
+        "lanza (la |el )?(.*)",
+        "ejecuta (la |el )?(.*)",
+        "inicia (la |el )?(.*)"
+      ]
+    }
+  ]
+}

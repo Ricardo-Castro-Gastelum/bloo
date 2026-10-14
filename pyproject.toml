@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bloo"
+version = "1.0.0"
+description = "BLOO — asistente de voz de escritorio para Omarchy/Hyprland"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ricky" }]
+# Sin dependencias: BLOO usa sólo la librería estándar y binarios del sistema.
+dependencies = []
+
+[project.scripts]
+bloo = "bloo.cli:main"
+
+[tool.setuptools]
+packages = ["bloo"]

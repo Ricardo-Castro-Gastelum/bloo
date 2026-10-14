@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Punto de entrada de BLOO.
+
+Este script añade la raíz del repositorio al `sys.path` y delega en
+`bloo.cli`. Funciona igual si se invoca desde el repositorio o a través del
+enlace simbólico `~/.config/omarchy/bloo`.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+from bloo.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
