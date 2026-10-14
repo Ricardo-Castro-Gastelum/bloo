@@ -76,6 +76,10 @@ def transcribe(wav_path) -> str:
     if lowered in _NOISE:
         util.log(f"Descarto ruido: {text!r}")
         return ""
+    # Un único carácter (p. ej. «y», «a») casi siempre es ruido del STT.
+    if len(lowered.strip(" .,!¡¿?¿")) < 2:
+        util.log(f"Descarto ruido (demasiado corto): {text!r}")
+        return ""
 
     util.log(f"Transcripción: {text!r}")
     return text
