@@ -53,6 +53,15 @@ mkdir -p "$HOME/.config/omarchy"
 ln -sfn "$REPO_DIR" "$CONFIG_LINK"
 ok "Enlace: $CONFIG_LINK -> $REPO_DIR"
 
+# --- 4b. Comando `bloo` en el PATH -----------------------------------------
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$REPO_DIR/bin/bloo" "$HOME/.local/bin/bloo"
+ok "Comando: $HOME/.local/bin/bloo -> $REPO_DIR/bin/bloo"
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) warn "Añadí ~/.local/bin a tu PATH para usar «bloo» en cualquier terminal" ;;
+esac
+
 # --- 5. Plugin de Spotify (Omarchy Spotify) --------------------------------
 if command -v omarchy >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
   plugin_json="$(omarchy plugin list --json 2>/dev/null || echo '[]')"

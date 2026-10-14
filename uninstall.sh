@@ -16,6 +16,11 @@ if [[ -L "$CONFIG_LINK" ]]; then
   ok "Enlace eliminado: $CONFIG_LINK"
 fi
 
+if [[ -L "$HOME/.local/bin/bloo" ]]; then
+  rm -f "$HOME/.local/bin/bloo"
+  ok "Comando eliminado: $HOME/.local/bin/bloo"
+fi
+
 if [[ -f "$BINDINGS" ]] && grep -q "omarchy/bloo/bin/bloo" "$BINDINGS"; then
   cp "$BINDINGS" "$BINDINGS.bak.$(date +%s)"
   # Comenta las líneas del atajo de BLOO.

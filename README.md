@@ -62,8 +62,13 @@ El instalador:
 
 1. enlaza el modelo de voz (`ggml-base.bin`) en `~/.local/share/bloo/models/`;
 2. crea el enlace `~/.config/omarchy/bloo → <repo>`;
-3. habilita el plugin de Spotify;
-4. añade el atajo `SUPER + SHIFT + V` a `~/.config/hypr/bindings.lua`.
+3. crea el comando `bloo` en `~/.local/bin/bloo` (debe estar en tu `PATH`);
+4. habilita el plugin de Spotify;
+5. añade el atajo `SUPER + SHIFT + V` a `~/.config/hypr/bindings.lua`.
+
+> Si al escribir `bloo` te dice *«command not found»*, agregá `~/.local/bin` a
+> tu `PATH` (por ejemplo en `~/.zshrc`: `export PATH="$HOME/.local/bin:$PATH"`),
+> o usá la ruta completa `~/.config/omarchy/bloo/bin/bloo`.
 
 Si no tenés el modelo:
 
