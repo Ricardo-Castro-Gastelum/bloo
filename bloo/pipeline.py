@@ -34,7 +34,7 @@ def handle(wav_path) -> int:
 
     text = stt.transcribe(wav_path)
     if not text:
-        overlay.show("error", "No te escuché 🤔")
+        overlay.show("error", "No te escuché")
         util.notify("BLOO", "No te escuché. Intenta de nuevo.", urgency="normal")
         return 1
 

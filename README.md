@@ -110,7 +110,7 @@ comandos; simplemente no muestra la burbuja. Con `bloo show` o diciendo
 
 ### Comandos que entiende (ejemplos)
 
-| Decís… | BLOO hace |
+| Dices | BLOO hace |
 | --- | --- |
 | «BLOO abre el navegador» | abre Chromium |
 | «abre una terminal» | abre Alacritty |
@@ -130,11 +130,11 @@ comandos; simplemente no muestra la burbuja. Con `bloo show` o diciendo
 | cualquier otra frase | la interpreta el LLM local |
 
 Para una frase que no matchea ninguna regla, BLOO consulta el LLM local
-(Ollama, por defecto `qwen2.5:3b`) y traduce el pedido a una acción.
+(Ollama, por defecto `qwen2.5:3b`) y tr2aduce el pedido a una acción.
 
 ---
 
-## 🧠 Cómo funciona (arquitectura)
+## Cómo funciona (arquitectura)
 
 ```
 bin/bloo                 ejecutable (press / release / ask / demo / hide / show / status)
