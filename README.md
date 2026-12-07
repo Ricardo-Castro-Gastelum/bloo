@@ -130,7 +130,7 @@ comandos; simplemente no muestra la burbuja. Con `bloo show` o diciendo
 | cualquier otra frase | la interpreta el LLM local |
 
 Para una frase que no matchea ninguna regla, BLOO consulta el LLM local
-(Ollama, por defecto `qwen2.5:3b`) y tr2aduce el pedido a una acción.
+(Ollama, por defecto `qwen2.5:3b`) y traduce el pedido a una acción.
 
 ---
 
